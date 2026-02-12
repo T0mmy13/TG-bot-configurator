@@ -1,0 +1,386 @@
+{
+    "title": "КВИЗ: Столицы мира (3 вопроса)",
+    "blocks": [
+        {
+            "id": 1,
+            "type": "start",
+            "text": "Старт",
+            "x": 432,
+            "y": 0,
+            "data": {
+                "message": "КВИЗ: СТОЛИЦЫ МИРА\n\n----------------------------------------\nПравила:\n• 3 вопроса\n• За каждый правильный ответ +1 балл\n• Максимум 3 балла\n----------------------------------------\n\nИнициализация: score = 0",
+                "delay": 0.5,
+                "behavior": "keep",
+                "actions": [
+                    {
+                        "type": "set",
+                        "var": "score",
+                        "value": 0
+                    },
+                    {
+                        "type": "set",
+                        "var": "name",
+                        "value": "Игрок"
+                    }
+                ],
+                "next_block": 2
+            }
+        },
+        {
+            "id": 2,
+            "type": "question",
+            "text": "Вопрос 1",
+            "x": 412,
+            "y": 149,
+            "data": {
+                "question": "ВОПРОС 1\/3\n\nТекущий счёт: {score} баллов\n\n🇫🇷 Какая столица у Франции?",
+                "delay": 0.5,
+                "behavior": "replace",
+                "options": [
+                    {
+                        "text": "Париж",
+                        "next_block": 3
+                    },
+                    {
+                        "text": "Берлин",
+                        "next_block": 4
+                    },
+                    {
+                        "text": "Лондон",
+                        "next_block": 4
+                    }
+                ],
+                "actions": []
+            }
+        },
+        {
+            "id": 3,
+            "type": "message",
+            "text": "Верно 1",
+            "x": 309,
+            "y": 248,
+            "data": {
+                "message": "✅ ПРАВИЛЬНО!\n\nПариж — столица Франции.\n+1 балл\n\nТекущий счёт: {score} баллов",
+                "delay": 0.5,
+                "behavior": "delete",
+                "actions": [
+                    {
+                        "type": "inc",
+                        "var": "score",
+                        "value": 1
+                    }
+                ],
+                "next_block": 5
+            }
+        },
+        {
+            "id": 4,
+            "type": "message",
+            "text": "Неверно 1",
+            "x": 512,
+            "y": 252,
+            "data": {
+                "message": "❌ НЕПРАВИЛЬНО!\n\nПравильный ответ: Париж\n0 баллов\n\nТекущий счёт: {score} баллов",
+                "delay": 0.5,
+                "behavior": "delete",
+                "actions": [],
+                "next_block": 5
+            }
+        },
+        {
+            "id": 5,
+            "type": "question",
+            "text": "Вопрос 2",
+            "x": 410,
+            "y": 358,
+            "data": {
+                "question": "ВОПРОС 2\/3\n\nТекущий счёт: {score} баллов\n\n🇯🇵 Какая столица у Японии?",
+                "delay": 0.5,
+                "behavior": "replace",
+                "options": [
+                    {
+                        "text": "Токио",
+                        "next_block": 6
+                    },
+                    {
+                        "text": "Киото",
+                        "next_block": 7
+                    },
+                    {
+                        "text": "Осака",
+                        "next_block": 7
+                    }
+                ],
+                "actions": []
+            }
+        },
+        {
+            "id": 6,
+            "type": "message",
+            "text": "Верно 2",
+            "x": 321,
+            "y": 464,
+            "data": {
+                "message": "✅ ПРАВИЛЬНО!\n\nТокио — столица Японии.\n+1 балл\n\nТекущий счёт: {score} баллов",
+                "delay": 0.5,
+                "behavior": "delete",
+                "actions": [
+                    {
+                        "type": "inc",
+                        "var": "score",
+                        "value": 1
+                    }
+                ],
+                "next_block": 8
+            }
+        },
+        {
+            "id": 7,
+            "type": "message",
+            "text": "Неверно 2",
+            "x": 506,
+            "y": 465,
+            "data": {
+                "message": "❌ НЕПРАВИЛЬНО!\n\nПравильный ответ: Токио\n0 баллов\n\nТекущий счёт: {score} баллов",
+                "delay": 0.5,
+                "behavior": "delete",
+                "actions": [],
+                "next_block": 8
+            }
+        },
+        {
+            "id": 8,
+            "type": "question",
+            "text": "Вопрос 3",
+            "x": 414,
+            "y": 578,
+            "data": {
+                "question": "ВОПРОС 3\/3 - ФИНАЛ!\n\nТекущий счёт: {score} баллов\n\n🇮🇹 Какая столица у Италии?",
+                "delay": 0.5,
+                "behavior": "replace",
+                "options": [
+                    {
+                        "text": "Рим",
+                        "next_block": 9
+                    },
+                    {
+                        "text": "Милан",
+                        "next_block": 10
+                    },
+                    {
+                        "text": "Венеция",
+                        "next_block": 10
+                    }
+                ],
+                "actions": []
+            }
+        },
+        {
+            "id": 9,
+            "type": "message",
+            "text": "Верно 3",
+            "x": 310,
+            "y": 679,
+            "data": {
+                "message": "✅ ПРАВИЛЬНО!\n\nРим — столица Италии.\n+1 балл\n\nТекущий счёт: {score} баллов",
+                "delay": 0.5,
+                "behavior": "delete",
+                "actions": [
+                    {
+                        "type": "inc",
+                        "var": "score",
+                        "value": 1
+                    }
+                ],
+                "next_block": 11
+            }
+        },
+        {
+            "id": 10,
+            "type": "message",
+            "text": "Неверно 3",
+            "x": 506,
+            "y": 680,
+            "data": {
+                "message": "❌ НЕПРАВИЛЬНО!\n\nПравильный ответ: Рим\n0 баллов\n\nТекущий счёт: {score} баллов",
+                "delay": 0.5,
+                "behavior": "delete",
+                "actions": [],
+                "next_block": 11
+            }
+        },
+        {
+            "id": 11,
+            "type": "input",
+            "text": "Введите имя",
+            "x": 409,
+            "y": 789,
+            "data": {
+                "message": "КВИЗ ЗАВЕРШЁН!\n\nВаш результат: {score}\/3 баллов\n\nВведите ваше имя для сохранения:",
+                "delay": 0.5,
+                "behavior": "replace",
+                "actions": [
+                    {
+                        "type": "save_input",
+                        "var": "name"
+                    }
+                ],
+                "next_block": 12
+            }
+        },
+        {
+            "id": 12,
+            "type": "condition",
+            "text": "Оценка",
+            "x": 408,
+            "y": 887,
+            "data": {
+                "actions": [],
+                "variable": "score",
+                "operator": ">=",
+                "value": 2,
+                "if_true": 13,
+                "if_false": 14
+            }
+        },
+        {
+            "id": 13,
+            "type": "message",
+            "text": "Отличный результат",
+            "x": 328,
+            "y": 1001,
+            "data": {
+                "message": "🏆 ОТЛИЧНО, {name}!\n\nВы набрали {score}\/3 баллов.\n\nОтличный результат! Поздравляем!",
+                "delay": 0.5,
+                "behavior": "keep",
+                "actions": [],
+                "next_block": 15
+            }
+        },
+        {
+            "id": 14,
+            "type": "message",
+            "text": "Хороший результат",
+            "x": 503,
+            "y": 1001,
+            "data": {
+                "message": "📚 ХОРОШО, {name}!\n\nВы набрали {score}\/3 баллов.\n\nПопробуйте ещё раз, чтобы набрать максимум!",
+                "delay": 0.5,
+                "behavior": "keep",
+                "actions": [],
+                "next_block": 15
+            }
+        },
+        {
+            "id": 15,
+            "type": "end",
+            "text": "Конец",
+            "x": 435,
+            "y": 1111,
+            "data": {
+                "message": "ИГРА ОКОНЧЕНА\n\n\/start - сыграть ещё раз",
+                "delay": 0.5,
+                "behavior": "keep",
+                "actions": [
+                    {
+                        "type": "set",
+                        "var": "score",
+                        "value": 0
+                    }
+                ]
+            }
+        }
+    ],
+    "connections": [
+        {
+            "from": 2,
+            "to": 3
+        },
+        {
+            "from": 2,
+            "to": 4
+        },
+        {
+            "from": 5,
+            "to": 6
+        },
+        {
+            "from": 5,
+            "to": 7
+        },
+        {
+            "from": 8,
+            "to": 9
+        },
+        {
+            "from": 8,
+            "to": 10
+        },
+        {
+            "from": 12,
+            "to": 13
+        },
+        {
+            "from": 12,
+            "to": 14
+        },
+        {
+            "from": 1,
+            "to": 2,
+            "point_type": "from"
+        },
+        {
+            "from": 11,
+            "to": 12,
+            "point_type": "from"
+        },
+        {
+            "from": 6,
+            "to": 8,
+            "point_type": "from"
+        },
+        {
+            "from": 7,
+            "to": 8,
+            "point_type": "from"
+        },
+        {
+            "from": 9,
+            "to": 11,
+            "point_type": "from"
+        },
+        {
+            "from": 10,
+            "to": 11,
+            "point_type": "from"
+        },
+        {
+            "from": 13,
+            "to": 15,
+            "point_type": "from"
+        },
+        {
+            "from": 14,
+            "to": 15,
+            "point_type": "from"
+        },
+        {
+            "from": 3,
+            "to": 5,
+            "point_type": "from"
+        },
+        {
+            "from": 4,
+            "to": 5,
+            "point_type": "from"
+        }
+    ],
+    "nextId": 16,
+    "bot": {
+        "token": "7071152317:AAE87IP2hlao1rlZt-oazCmbaIMP4X-JfsU",
+        "status": "running",
+        "last_update": "2026-02-12 18:23:17",
+        "username": "CC_Shelb_CC_bot",
+        "name": "qwerty_bot"
+    }
+}

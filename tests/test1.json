@@ -1,0 +1,306 @@
+{
+    "title": "Новая схема диалога",
+    "blocks": [
+        {
+            "id": 1,
+            "type": "start",
+            "text": "Начало",
+            "x": 1417,
+            "y": 515,
+            "data": {
+                "message": "Привет!",
+                "delay": 0,
+                "behavior": "keep",
+                "actions": [
+                    {
+                        "type": "set",
+                        "var": "name",
+                        "value": "Гость"
+                    },
+                    {
+                        "type": "set",
+                        "var": "x",
+                        "value": "0"
+                    },
+                    {
+                        "type": "set",
+                        "var": "y",
+                        "value": "10"
+                    }
+                ],
+                "next_block": 2
+            }
+        },
+        {
+            "id": 2,
+            "type": "input",
+            "text": "Имя",
+            "x": 1398,
+            "y": 683,
+            "data": {
+                "message": "Как вас зовут?",
+                "delay": 0,
+                "behavior": "keep",
+                "actions": [
+                    {
+                        "type": "save_input",
+                        "var": "name",
+                        "value": null
+                    }
+                ],
+                "next_block": 3
+            }
+        },
+        {
+            "id": 3,
+            "type": "message",
+            "text": "Привет name",
+            "x": 1397,
+            "y": 782,
+            "data": {
+                "message": "Привет {name}!",
+                "delay": 0,
+                "behavior": "keep",
+                "actions": [],
+                "next_block": 4
+            }
+        },
+        {
+            "id": 4,
+            "type": "message",
+            "text": "x = , y =",
+            "x": 1399,
+            "y": 882,
+            "data": {
+                "message": "значение x = {x}, y = {y}",
+                "delay": 0,
+                "behavior": "keep",
+                "actions": [],
+                "next_block": 5
+            }
+        },
+        {
+            "id": 5,
+            "type": "question",
+            "text": "x = ?",
+            "x": 1395,
+            "y": 980,
+            "data": {
+                "question": "Присвоим значение к x",
+                "delay": 0,
+                "behavior": "keep",
+                "options": [
+                    {
+                        "text": "x+5",
+                        "next_block": 8
+                    },
+                    {
+                        "text": "x+10",
+                        "next_block": 7
+                    },
+                    {
+                        "text": "x+15",
+                        "next_block": 6
+                    }
+                ],
+                "actions": []
+            }
+        },
+        {
+            "id": 6,
+            "type": "message",
+            "text": "x + 15",
+            "x": 1593,
+            "y": 1103,
+            "data": {
+                "message": "Сообщение",
+                "delay": 0,
+                "behavior": "keep",
+                "actions": [
+                    {
+                        "type": "inc",
+                        "var": "x",
+                        "value": "15"
+                    }
+                ],
+                "next_block": 9
+            }
+        },
+        {
+            "id": 7,
+            "type": "message",
+            "text": "x + 10",
+            "x": 1393,
+            "y": 1102,
+            "data": {
+                "message": "Сообщение",
+                "delay": 0,
+                "behavior": "keep",
+                "actions": [
+                    {
+                        "type": "inc",
+                        "var": "x",
+                        "value": "10"
+                    }
+                ],
+                "next_block": 9
+            }
+        },
+        {
+            "id": 8,
+            "type": "message",
+            "text": "x + 5",
+            "x": 1190,
+            "y": 1098,
+            "data": {
+                "message": "Сообщение",
+                "delay": 0,
+                "behavior": "keep",
+                "actions": [
+                    {
+                        "type": "inc",
+                        "var": "x",
+                        "value": "5"
+                    }
+                ],
+                "next_block": 9
+            }
+        },
+        {
+            "id": 9,
+            "type": "condition",
+            "text": "Условие",
+            "x": 1395,
+            "y": 1239,
+            "data": {
+                "actions": [],
+                "variable": "x",
+                "operator": ">",
+                "value": 10,
+                "if_true": 11,
+                "if_false": 10
+            }
+        },
+        {
+            "id": 10,
+            "type": "message",
+            "text": "x <= 10",
+            "x": 1503,
+            "y": 1374,
+            "data": {
+                "message": "x меньше 10, x = {x}",
+                "delay": 0,
+                "behavior": "keep",
+                "actions": [],
+                "next_block": 12
+            }
+        },
+        {
+            "id": 11,
+            "type": "message",
+            "text": "x > 10",
+            "x": 1287,
+            "y": 1372,
+            "data": {
+                "message": "x больше 10, x = {x}",
+                "delay": 0,
+                "behavior": "keep",
+                "actions": [],
+                "next_block": 12
+            }
+        },
+        {
+            "id": 12,
+            "type": "end",
+            "text": "Конец",
+            "x": 1418,
+            "y": 1506,
+            "data": {
+                "message": "name = {name}\nx = {x}\ny = {y}\nПока!",
+                "delay": 0,
+                "behavior": "keep",
+                "actions": []
+            }
+        }
+    ],
+    "connections": [
+        {
+            "from": 1,
+            "to": 2,
+            "point_type": "from"
+        },
+        {
+            "from": 2,
+            "to": 3,
+            "point_type": "from"
+        },
+        {
+            "from": 4,
+            "to": 5,
+            "point_type": "from"
+        },
+        {
+            "from": 3,
+            "to": 4,
+            "point_type": "from"
+        },
+        {
+            "from": 5,
+            "to": 8,
+            "point_type": "from"
+        },
+        {
+            "from": 5,
+            "to": 7,
+            "point_type": "from"
+        },
+        {
+            "from": 5,
+            "to": 6,
+            "point_type": "from"
+        },
+        {
+            "from": 8,
+            "to": 9,
+            "point_type": "from"
+        },
+        {
+            "from": 7,
+            "to": 9,
+            "point_type": "from"
+        },
+        {
+            "from": 6,
+            "to": 9,
+            "point_type": "from"
+        },
+        {
+            "from": 9,
+            "to": 11,
+            "point_type": "from"
+        },
+        {
+            "from": 9,
+            "to": 10,
+            "point_type": "from"
+        },
+        {
+            "from": 11,
+            "to": 12,
+            "point_type": "from"
+        },
+        {
+            "from": 10,
+            "to": 12,
+            "point_type": "from"
+        }
+    ],
+    "nextId": 13,
+    "bot": {
+        "token": "7071152317:AAE87IP2hlao1rlZt-oazCmbaIMP4X-JfsU",
+        "status": "stopped",
+        "last_update": "2026-02-12 18:12:27",
+        "username": "CC_Shelb_CC_bot",
+        "name": "qwerty_bot"
+    }
+}

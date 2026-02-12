@@ -1,0 +1,693 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #f0f2f5;
+    height: 100vh;
+    overflow: hidden;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.container {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Верхняя панель */
+.top-panel {
+    background: white;
+    border-bottom: 1px solid #ddd;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+    z-index: 100;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.panel-left, .panel-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn {
+    padding: 8px 16px;
+    border: 1px solid #ddd;
+    background: white;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+}
+
+.btn:hover {
+    background: #f5f5f5;
+}
+
+.btn-danger {
+    background: #ff4d4f;
+    color: white;
+    border-color: #ff4d4f;
+}
+
+.btn-danger:hover {
+    background: #ff7875;
+    border-color: #ff7875;
+}
+
+.btn-primary {
+    background: #1890ff;
+    color: white;
+    border-color: #1890ff;
+}
+
+.btn-primary:hover {
+    background: #40a9ff;
+    border-color: #40a9ff;
+}
+
+.btn-small {
+    padding: 4px 8px;
+    font-size: 12px;
+}
+
+/* Основная область */
+.main-area {
+    flex: 1;
+    display: flex;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Боковая панель */
+.sidebar {
+    width: 280px;
+    background: white;
+    border-right: 1px solid #ddd;
+    position: absolute;
+    left: -280px;
+    top: 0;
+    bottom: 0;
+    z-index: 90;
+    transition: left 0.3s ease;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+}
+
+.sidebar.open {
+    left: 0;
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.sidebar-header h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+}
+
+.close-sidebar {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #666;
+    line-height: 1;
+    padding: 0;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.close-sidebar:hover {
+    color: #333;
+}
+
+.block-types {
+    padding: 15px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.block-type {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px;
+    border: 1px solid #e8e8e8;
+    background: white;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.block-type:hover {
+    border-color: #1890ff;
+    box-shadow: 0 2px 8px rgba(24, 144, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+.block-type.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.block-type.disabled:hover {
+    border-color: #e8e8e8 !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+.block-type span {
+    margin-top: 8px;
+    font-size: 13px;
+    color: #333;
+}
+
+.block-preview {
+    width: 60px;
+    height: 40px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 11px;
+    border-width: 2px;
+    border-style: solid;
+}
+
+/* Цвета для предпросмотра блоков */
+.block-preview.start {
+    background: #3498db;
+    border-color: #2980b9;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+}
+
+.block-preview.message {
+    background: #2ecc71;
+    border-color: #27ae60;
+}
+
+.block-preview.question {
+    background: #9b59b6;
+    border-color: #8e44ad;
+}
+
+.block-preview.input {
+    background: #2196f3;
+    border-color: #1565c0;
+}
+
+.block-preview.end {
+    background: #e74c3c;
+    border-color: #c0392b;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+}
+
+/* Рабочая область со скроллингом */
+.workspace {
+    flex: 1;
+    position: relative;
+    background-color: white;
+    background-image: 
+        linear-gradient(rgba(240, 240, 240, 0.5) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(240, 240, 240, 0.5) 1px, transparent 1px);
+    background-size: 20px 20px;
+    background-position: -1px -1px;
+    overflow: auto;
+    cursor: grab;
+}
+
+.workspace:active {
+    cursor: grabbing;
+}
+
+.workspace-inner {
+    position: relative;
+    min-width: 3000px;
+    min-height: 2000px;
+    width: 3000px;
+    height: 2000px;
+}
+
+.empty-workspace {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #666;
+    font-size: 16px;
+    text-align: center;
+    background: white;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    max-width: 500px;
+}
+
+.empty-workspace h3 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.empty-workspace p {
+    margin-bottom: 8px;
+    padding-left: 20px;
+    position: relative;
+}
+
+.empty-workspace p:before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: #1890ff;
+}
+
+/* Слой временного соединения */
+.temp-connection-layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 50;
+}
+
+/* Блоки */
+.blocks-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.block {
+    position: absolute;
+    background: white;
+    border: 3px solid;
+    border-radius: 8px;
+    padding: 0;
+    cursor: move;
+    user-select: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    z-index: 10;
+    transition: all 0.15s;
+    min-width: 120px;
+    min-height: 60px;
+}
+
+.block:hover {
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    transform: translateY(-2px);
+}
+
+.block.dragging {
+    opacity: 0.9;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    z-index: 1000;
+}
+
+/* Цвета для разных типов блоков */
+.block.start {
+    border-color: #3498db;
+    background: #3498db;
+    border-radius: 50%;
+    width: 120px;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.block.message {
+    border-color: #2ecc71;
+    background: #2ecc71;
+    width: 160px;
+    height: 80px;
+    border-radius: 8px;
+    color: white;
+}
+
+.block.question {
+    border-color: #9b59b6;
+    background: #9b59b6;
+    width: 160px;
+    height: 80px;
+    border-radius: 8px;
+    color: white;
+}
+
+.block.input {
+    border-color: #1565c0;
+    background: #2196f3;
+    width: 160px;
+    height: 80px;
+    border-radius: 8px;
+    color: white;
+}
+
+.block.end {
+    border-color: #e74c3c;
+    background: #e74c3c;
+    border-radius: 50%;
+    width: 120px;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.block-content {
+    font-size: 14px;
+    line-height: 1.4;
+    word-break: break-word;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 600;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    width: 100%;
+    height: 100%;
+    white-space: nowrap;
+    padding: 10px;
+    cursor: default;
+    user-select: none;
+}
+
+/* Для круглых блоков */
+.block.start .block-content,
+.block.end .block-content {
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    white-space: normal;
+    word-break: break-word;
+    overflow: visible;
+    font-size: 16px;
+}
+
+/* Улучшенные точки соединения */
+.connection-points {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+.connection-point {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    background: #fff;
+    border-radius: 50%;
+    border: 3px solid;
+    box-shadow: 0 0 6px rgba(0,0,0,0.5);
+    transform: translate(-50%, -50%);
+    pointer-events: auto;
+    cursor: crosshair;
+    transition: all 0.2s;
+    opacity: 0;
+    z-index: 5;
+}
+
+.block:hover .connection-point {
+    opacity: 1;
+}
+
+.connection-point:hover {
+    transform: translate(-50%, -50%) scale(1.3);
+    box-shadow: 0 0 8px rgba(0,0,0,0.7);
+}
+
+/* Цвета точек соединения для разных блоков */
+.block.start .connection-point {
+    border-color: #3498db;
+}
+
+.block.start .connection-point:hover {
+    background: #3498db;
+}
+
+.block.message .connection-point {
+    border-color: #2ecc71;
+}
+
+.block.message .connection-point:hover {
+    background: #2ecc71;
+}
+
+.block.question .connection-point {
+    border-color: #9b59b6;
+}
+
+.block.question .connection-point:hover {
+    background: #9b59b6;
+}
+
+.block.input .connection-point {
+    border-color: #2196f3;
+}
+
+.block.input .connection-point:hover {
+    background: #2196f3;
+}
+
+.block.end .connection-point {
+    border-color: #e74c3c;
+}
+
+.block.end .connection-point:hover {
+    background: #e74c3c;
+}
+
+/* Соединения */
+.connections {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.connection-line, .connection-arrow {
+    pointer-events: auto;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.connection-line {
+    stroke: #666;
+    stroke-width: 2;
+}
+
+.connection-arrow {
+    fill: #666;
+}
+
+.connection-line:hover, .connection-arrow:hover {
+    stroke: #ff4d4f;
+    fill: #ff4d4f;
+    stroke-width: 3;
+}
+
+/* Улучшенные стили для выделенного блока */
+.block.selected {
+    border-color: #1890ff !important;
+    box-shadow: 0 0 0 3px rgba(24, 144, 255, 0.3), 0 6px 20px rgba(0,0,0,0.25) !important;
+    z-index: 20;
+}
+
+/* Позиции точек соединения */
+/* Для блоков сообщений и вопросов */
+.block.message .top-point,
+.block.question .top-point,
+.block.input .top-point {
+    top: -8px;
+    left: 50%;
+}
+
+.block.message .bottom-point,
+.block.question .bottom-point,
+.block.input .bottom-point {
+    top: calc(100% + 8px);
+    left: 50%;
+}
+
+/* Для блоков начала */
+.block.start .bottom-point {
+    top: calc(100% + 8px);
+    left: 50%;
+}
+
+/* Для блоков конца */
+.block.end .top-point {
+    top: -8px;
+    left: 50%;
+}
+
+/* Полоса прокрутки */
+.workspace::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+}
+
+.workspace::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 6px;
+}
+
+.workspace::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 6px;
+}
+
+.workspace::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* Стили для инструкции по горячим клавишам */
+.keyboard-shortcuts {
+    position: fixed;
+    top: 60px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    max-width: 300px;
+    font-size: 12px;
+    border: 1px solid #e8e8e8;
+}
+
+.keyboard-shortcuts h4 {
+    margin: 0 0 10px 0;
+    color: #333;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.keyboard-shortcuts h4 i {
+    color: #1890ff;
+}
+
+.shortcut-list {
+    display: grid;
+    gap: 6px;
+}
+
+.shortcut-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.shortcut-item:last-child {
+    border-bottom: none;
+}
+
+.shortcut-key {
+    background: #f5f5f5;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 11px;
+    color: #333;
+    border: 1px solid #ddd;
+}
+
+.shortcut-desc {
+    color: #666;
+}
+
+.toggle-instructions {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    color: #666;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.toggle-instructions:hover {
+    color: #333;
+}
+
+/* Адаптивность */
+@media (max-width: 1200px) {
+    .keyboard-shortcuts {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .block {
+        min-width: 100px;
+        min-height: 50px;
+    }
+    
+    .block.start,
+    .block.end {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .block.message,
+    .block.question,
+    .block.input {
+        width: 120px;
+        height: 60px;
+    }
+    
+    .block-content {
+        font-size: 12px;
+        padding: 5px;
+    }
+    
+    .connection-point {
+        width: 12px;
+        height: 12px;
+    }
+}
